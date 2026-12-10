@@ -1,0 +1,48 @@
+/* Danh sách dự án. Thêm dự án mới: chép một mục, sửa nội dung, đặt ảnh vào img/.
+   - loai: 'game' hoặc 'ung-dung'
+   - ngay: ngày cập nhật gần nhất (YYYY-MM-DD); trang xếp mới nhất lên đầu
+   - link: địa chỉ chạy online; '' nếu chưa có (nút hiện "Sắp mở")
+   - anh: ảnh máy tính 960×600; anhDt: ảnh điện thoại dọc 750×1520
+   - mau: nền (bg), chữ (ink), màu nhấn (accent) của cả khối, lấy theo màu của dự án
+   - diem: 3 điểm nổi bật, hiện thành nhãn dán quanh ảnh (nên ngắn, dưới ~60 ký tự) */
+window.DU_AN = [
+  {
+    id: 'rally-duong-dat',
+    ten: 'Rally Đường Đất',
+    loai: 'game',
+    ngay: '2026-12-10',
+    link: '',
+    anh: 'img/rally.jpg',
+    anhDt: 'img/rally-m.jpg',
+    mau: { bg: '#2a1c11', ink: '#f6eee0', accent: '#ff6a1a' },
+    khauHieu: 'Đạp ga. Kéo phanh tay. Văng đuôi qua cua.',
+    moTa: 'Game đua rally nhìn từ trên xuống. Chạy hết chặng nhanh nhất có thể, nghe ghi chú đường để biết cua sắp tới gắt cỡ nào, rồi quay lại phá kỷ lục của chính mình.',
+    diem: ['6 chặng: đất đỏ, cát, đèo, tuyết… và 1 chặng bí mật', 'Ghi chú đường kiểu rally thật, có đọc to', 'Chơi trên điện thoại bằng nút cảm ứng'],
+  },
+  {
+    id: 'xa-xi-tret',
+    ten: 'Phòng Xả Xì Trét',
+    loai: 'game',
+    ngay: '2026-12-09',
+    link: 'https://xa-xi-tret.pages.dev/',
+    anh: 'img/xa-xi-tret.jpg',
+    anhDt: 'img/xa-xi-tret-m.jpg',
+    mau: { bg: '#ffd84a', ink: '#1d1a16', accent: '#e8402f' },
+    khauHieu: 'Bực sếp? Ném cà chua đi.',
+    moTa: 'Game xả bực cho dân văn phòng. Ném cà chua, dép tổ ong, bánh kem vào nhân vật lật đật; đánh kiểu gì cũng bật dậy, không máu me. Bé Shiba dẫn chuyện, such wow.',
+    diem: ['Dép tổ ong, bánh kem, vợt bóng bàn, búa hơi', 'Tự tạo nhân vật, dán ảnh mặt (ảnh chỉ nằm trong máy bạn)', 'Bé Shiba hỏi hôm nay bực cỡ nào'],
+  },
+  {
+    id: 'thi-luc-online',
+    ten: 'Thị Lực Online',
+    loai: 'ung-dung',
+    ngay: '2026-12-01',
+    link: 'https://vision-check.pages.dev/',
+    anh: 'img/thi-luc.jpg',
+    anhDt: 'img/thi-luc-m.jpg',
+    mau: { bg: '#e8f1fb', ink: '#0c2340', accent: '#1f7ae0' },
+    khauHieu: 'Kiểm tra mắt tại nhà trong 10 phút.',
+    moTa: 'Sáu bài sàng lọc mắt ngay trên trình duyệt. Cỡ chữ tính theo màn hình và khoảng cách thật của bạn; mỗi bài có hình động và giọng đọc hướng dẫn. Là công cụ sàng lọc, không thay cho khám bác sĩ.',
+    diem: ['Thị lực, tương phản, sắc giác, loạn thị, Amsler, đỏ–xanh', 'Đo màn hình bằng thẻ ngân hàng hoặc CCCD', 'Không cần tài khoản, kết quả nằm trong máy'],
+  },
+];

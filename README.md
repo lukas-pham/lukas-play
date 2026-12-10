@@ -1,0 +1,45 @@
+# Lukas Play
+
+Trang giới thiệu các game và ứng dụng web cá nhân của Lukas Pham: Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
+
+Site tĩnh (HTML/CSS/JS thuần, không cần build, không có server).
+
+## Chạy thử
+
+```bash
+python3 -m http.server 8830
+# mở http://localhost:8830
+```
+
+Mở thẳng `index.html` cũng chạy. Cần mạng để tải font Google (Unbounded, Be Vietnam Pro).
+
+## Bố cục
+
+Không dùng lưới thẻ. Trang là một chuỗi "sân khấu" cuộn dọc:
+
+- **Đầu trang**: chữ lớn "Chơi ngay. Không cần cài." và bộ bài: mỗi lá là ảnh điện thoại của một dự án, xoè ra, nghiêng theo con trỏ; bấm lá nào thì cuộn tới dự án đó.
+- **Dải chữ chạy** nghiêng màu cam nối sang phần dự án.
+- **Mỗi dự án một khối toàn màn hình**, nền theo màu của dự án, cắt chéo nối khối sau, đổi bên trái/phải xen kẽ: số thứ tự khổng lồ làm nền, tên dự án cỡ lớn, khung trình duyệt nghiêng + điện thoại chồng lên (trượt nhẹ khi cuộn), 3 điểm nổi bật thành nhãn dán.
+- **Đang nấu…**: ô chờ dự án tiếp theo.
+- Chỉ mục chương (01/03 · tên dự án) hiện ở giữa mép trên (máy tính) hoặc mép dưới (điện thoại).
+
+Tôn trọng `prefers-reduced-motion` (tắt chuyển động, dải chữ đứng yên).
+
+## Thêm dự án mới
+
+1. Chụp ảnh: máy tính 960×600 (`img/<ten>.jpg`) và điện thoại 375×760 ở tỉ lệ điểm ảnh 2 (`img/<ten>-m.jpg`).
+2. Thêm một mục vào `js/projects.js` (chú thích đầu tệp giải thích từng trường). Trang tự xếp dự án mới nhất lên đầu, tự đánh số, tự thêm vào bộ bài và dải chữ.
+
+Dự án chưa có link online thì để `link: ''`: nút hiện "Sắp mở".
+
+## Cấu trúc
+
+| Tệp | Vai trò |
+|---|---|
+| `index.html` | Khung trang: thanh trên, đầu trang, dải chữ, chỗ chứa các khối, "Đang nấu", chân trang |
+| `css/style.css` | Toàn bộ giao diện, hiệu ứng hiện dần, responsive |
+| `js/projects.js` | Dữ liệu dự án (`window.DU_AN`) |
+| `js/main.js` | Dựng bộ bài, dải chữ, các khối từ dữ liệu; hiện dần khi cuộn, trượt nhẹ (parallax), chỉ mục chương |
+| `img/` | Ảnh chụp các dự án |
+
+© 2026 Lukas Pham.
