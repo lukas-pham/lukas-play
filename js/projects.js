@@ -11,7 +11,7 @@ window.DU_AN = [
     ten: 'Rally Đường Đất',
     loai: 'game',
     ngay: '2026-12-10',
-    link: '',
+    link: 'https://dua-xe.pages.dev/',
     anh: 'img/rally.jpg',
     anhDt: 'img/rally-m.jpg',
     mau: { bg: '#2a1c11', ink: '#f6eee0', accent: '#ff6a1a' },
