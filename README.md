@@ -32,6 +32,8 @@ Tôn trọng `prefers-reduced-motion` (tắt chuyển động, dải chữ đứ
 
 Dự án chưa có link online thì để `link: ''`: nút hiện "Sắp mở".
 
+Sau khi sửa `js/` hoặc `css/`, đổi số `?v=` ở các thẻ `<script>`/`<link>` trong `index.html` (vd `?v=20261212`). Cloudflare cho trình duyệt giữ JS/CSS 4 tiếng, không đổi số thì người đã vào trang vẫn thấy bản cũ.
+
 ## Cấu trúc
 
 | Tệp | Vai trò |
