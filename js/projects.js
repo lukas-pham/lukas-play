@@ -11,7 +11,7 @@ window.DU_AN = [
     ten: 'Sushi Đảo Nhỏ',
     loai: 'game',
     ngay: '2026-12-11',
-    link: 'https://sushistore.pages.dev/',
+    link: 'https://sushistore.hailuustudio.com/',
     anh: 'img/sushi.jpg',
     anhDt: 'img/sushi-m.jpg',
     mau: { bg: '#0d2b4a', ink: '#fbf4e4', accent: '#ff8a5a' },

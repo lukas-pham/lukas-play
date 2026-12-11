@@ -110,7 +110,7 @@
     shows.append(s);
   });
 
-  if (list.length) $('updated').textContent = '© 2026 Lukas Pham · Cập nhật ' + fmtDate(list[0].ngay);
+  if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · Cập nhật ' + fmtDate(list[0].ngay);
 
   /* ---------- Hiện dần khi cuộn tới + chỉ mục chương ---------- */
   const secs = Array.from(document.querySelectorAll('.show'));

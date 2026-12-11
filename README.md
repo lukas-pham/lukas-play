@@ -1,6 +1,6 @@
-# Lukas Play
+# Hailuu Studio
 
-Trang giới thiệu các game và ứng dụng web cá nhân của Lukas Pham: Sushi Đảo Nhỏ, Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
+https://hailuustudio.com · Trang giới thiệu các game và ứng dụng web của Hailuu Studio (trước đây là Lukas Play): Sushi Đảo Nhỏ, Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
 
 Site tĩnh (HTML/CSS/JS thuần, không cần build, không có server).
 
@@ -42,4 +42,4 @@ Dự án chưa có link online thì để `link: ''`: nút hiện "Sắp mở".
 | `js/main.js` | Dựng bộ bài, dải chữ, các khối từ dữ liệu; hiện dần khi cuộn, trượt nhẹ (parallax), chỉ mục chương |
 | `img/` | Ảnh chụp các dự án |
 
-© 2026 Lukas Pham.
+© 2026 Hailuu Studio.
