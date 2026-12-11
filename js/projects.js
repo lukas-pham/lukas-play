@@ -7,6 +7,19 @@
    - diem: 3 điểm nổi bật, hiện thành nhãn dán quanh ảnh (nên ngắn, dưới ~60 ký tự) */
 window.DU_AN = [
   {
+    id: 'sushi-dao-nho',
+    ten: 'Sushi Đảo Nhỏ',
+    loai: 'game',
+    ngay: '2026-12-11',
+    link: 'https://sushistore.pages.dev/',
+    anh: 'img/sushi.jpg',
+    anhDt: 'img/sushi-m.jpg',
+    mau: { bg: '#0d2b4a', ink: '#fbf4e4', accent: '#ff8a5a' },
+    khauHieu: 'Sáng ra khơi câu cá. Tối về bán sushi.',
+    moTa: 'Game pixel art: lái thuyền ra bãi cá, thả câu rồi kéo căng dây với từng con cá. Ở nhà trồng lúa, nuôi gà bò; tối mở quán, nấu món và mang ra cho khách. Tiền kiếm được để nâng cấp cần câu, thuyền và quán.',
+    diem: ['7 loài cá, có cá ngừ vây xanh hiếm dưới Vực Xanh', '10 món từ cá tự câu, lúa tự trồng, trứng sữa tự nuôi', 'Đồ hoạ pixel và âm nhạc đều tạo bằng code'],
+  },
+  {
     id: 'rally-duong-dat',
     ten: 'Rally Đường Đất',
     loai: 'game',

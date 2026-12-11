@@ -1,6 +1,6 @@
 # Lukas Play
 
-Trang giới thiệu các game và ứng dụng web cá nhân của Lukas Pham: Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
+Trang giới thiệu các game và ứng dụng web cá nhân của Lukas Pham: Sushi Đảo Nhỏ, Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
 
 Site tĩnh (HTML/CSS/JS thuần, không cần build, không có server).
 
