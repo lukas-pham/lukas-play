@@ -12,7 +12,7 @@
 html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--body); font-size: 17px; line-height: 1.6; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
