@@ -15,6 +15,14 @@
   const pad = (n) => String(n).padStart(2, '0');
   const fmtDate = (s) => s.split('-').reverse().join('/');
   const host = (u) => { try { return new URL(u).host; } catch (_) { return 'sắp có link'; } };
+  /* Ảnh: dùng bản WebP (tools/anh.py tạo từ JPG), có bản nửa cỡ cho màn nhỏ */
+  function pic(img, src, sizes) {
+    const [path, q] = src.split('?'), v = q ? '?' + q : '';
+    const base = path.replace(/\.jpg$/, ''), half = /-m$/.test(base) ? 375 : 480;
+    img.src = base + '.webp' + v;
+    img.srcset = base + '-' + half + '.webp' + v + ' ' + half + 'w, ' + base + '.webp' + v + ' ' + half * 2 + 'w';
+    img.sizes = sizes;
+  }
   const go = (id) => document.getElementById(id).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 
   /* ---------- Bộ bài ở đầu trang: mỗi lá một dự án, bấm để tới khối của nó ---------- */
@@ -27,9 +35,9 @@
     b.style.setProperty('--i', String(i - mid));
     b.style.setProperty('--accent', p.mau.accent);
     b.style.zIndex = String(10 - Math.abs(Math.round(i - mid)));
-    b.setAttribute('aria-label', 'Tới ' + p.ten);
+    b.title = 'Tới ' + p.ten;
     const img = el('img');
-    img.src = p.anhDt || p.anh;
+    pic(img, p.anhDt || p.anh, '230px');
     img.alt = '';
     img.decoding = 'async';
     const cap = el('span', 'card__cap');
@@ -91,13 +99,13 @@
     const bar = el('div', 'frame__bar');
     bar.append(el('i'), el('i'), el('i'), el('span', null, host(p.link)));
     const wimg = el('img');
-    wimg.src = p.anh; wimg.alt = 'Ảnh chụp ' + p.ten + ' trên máy tính'; wimg.loading = 'lazy'; wimg.width = 960; wimg.height = 600;
+    pic(wimg, p.anh, '(max-width: 760px) 92vw, 46vw'); wimg.alt = 'Ảnh chụp ' + p.ten + ' trên máy tính'; wimg.loading = 'lazy'; wimg.width = 960; wimg.height = 600;
     web.append(bar, wimg);
     stage.append(web);
     if (p.anhDt) {
       const ph = el('figure', 'frame frame--phone');
       const pimg = el('img');
-      pimg.src = p.anhDt; pimg.alt = 'Ảnh chụp ' + p.ten + ' trên điện thoại'; pimg.loading = 'lazy'; pimg.width = 750; pimg.height = 1520;
+      pic(pimg, p.anhDt, '(max-width: 760px) 32vw, 14vw'); pimg.alt = 'Ảnh chụp ' + p.ten + ' trên điện thoại'; pimg.loading = 'lazy'; pimg.width = 750; pimg.height = 1520;
       ph.append(pimg);
       stage.append(ph);
     }

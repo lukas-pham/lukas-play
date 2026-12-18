@@ -51,3 +51,7 @@ Sau khi sửa `js/` hoặc `css/`, đổi số `?v=` ở các thẻ `<script>`/`
 - `<head>` của `index.html` có `canonical`, Open Graph, và JSON-LD (`Organization` + `ItemList` các dự án). Thêm dự án mới vào `js/projects.js` thì thêm luôn một mục vào `ItemList` (danh sách hiện bằng JS, JSON-LD là chỗ máy tìm kiếm đọc link chắc chắn nhất).
 - `robots.txt`, `sitemap.xml`, `404.html` (có `404.html` thì Cloudflare Pages trả mã 404 cho đường dẫn sai thay vì trả trang chủ).
 - Biểu tượng `img/favicon.svg`, `img/icon-180.png` (iPhone, và là logo trong JSON-LD).
+
+## Ảnh
+
+Trang dùng ảnh WebP tạo từ các ảnh JPG trong `img/`: `ten.webp` (đúng cỡ) và `ten-480.webp` / `ten-m-375.webp` (nửa cỡ, cho màn nhỏ). Thêm hoặc thay ảnh JPG thì chạy `python3 tools/anh.py` (cần Pillow). Giữ lại ảnh JPG: `og:image` dùng `img/rally.jpg`.
