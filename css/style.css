@@ -245,3 +245,4 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
   .show:not(.in) .frame, .show:not(.in) .st, .show:not(.in) .show__copy > * { opacity: 1; translate: none; scale: none; }
   .ticker__run { flex-wrap: wrap; width: auto; justify-content: center; }
 }
+.pill--beta { background: var(--accent); border-color: var(--accent); color: var(--bg); }

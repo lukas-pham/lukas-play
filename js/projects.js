@@ -1,6 +1,7 @@
 /* Danh sách dự án. Thêm dự án mới: chép một mục, sửa nội dung, đặt ảnh vào img/.
    - loai: 'game' hoặc 'ung-dung'
    - ngay: ngày cập nhật gần nhất (YYYY-MM-DD); trang xếp mới nhất lên đầu
+   - beta: true nếu đang thử nghiệm (hiện nhãn "Beta" và nút "Chơi bản beta"); bỏ dòng này khi ra bản chính thức
    - link: địa chỉ chạy online; '' nếu chưa có (nút hiện "Sắp mở")
    - anh: ảnh máy tính 960×600; anhDt: ảnh điện thoại dọc 750×1520
    - mau: nền (bg), chữ (ink), màu nhấn (accent) của cả khối, lấy theo màu của dự án
@@ -11,12 +12,13 @@ window.DU_AN = [
     ten: 'Hairpin Coast',
     loai: 'game',
     ngay: '2026-12-18',
+    beta: true,
     link: 'https://hairpincoast.hailuustudio.com/',
     anh: 'img/hairpin.jpg',
     anhDt: 'img/hairpin-m.jpg',
     mau: { bg: '#1d2230', ink: '#fbf6ea', accent: '#f0612a' },
     khauHieu: 'Đổ đèo từ hồ mù sương xuống biển.',
-    moTa: 'Game lái xe 3D chạy thẳng trên trình duyệt. Một con đường 4,2 km từ Hồ Sương xuống Bãi Gió, đổ hơn 200 m, qua 3 cua tay áo. Chạy tính giờ, lần sau đua với bóng ma của chính kỷ lục mình.',
+    moTa: 'Game lái xe 3D chạy thẳng trên trình duyệt. Một con đường 4,2 km từ Hồ Sương xuống Bãi Gió, đổ hơn 200 m, qua 3 cua tay áo. Chạy tính giờ, lần sau đua với bóng ma của chính kỷ lục mình. Game đang ở bản beta: chơi được trọn chặng đầu tiên và vẫn đang được phát triển thêm.',
     diem: ['Vách đá, rừng thông, mặt đường ướt soi bóng trời', 'Đua với bóng ma kỷ lục của chính mình', 'Bàn phím, tay cầm hoặc cảm ứng; có bản tiếng Anh'],
   },
   {

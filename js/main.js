@@ -41,7 +41,7 @@
     img.alt = '';
     img.decoding = 'async';
     const cap = el('span', 'card__cap');
-    cap.append(el('b', null, pad(i + 1)), el('span', null, p.ten));
+    cap.append(el('b', null, pad(i + 1)), el('span', null, p.ten + (p.beta ? ' (beta)' : '')));
     b.append(img, cap);
     b.addEventListener('click', () => go(p.id));
     deck.append(b);
@@ -74,7 +74,7 @@
     const meta = el('p', 'show__meta');
     const t = el('time', null, 'Cập nhật ' + fmtDate(p.ngay));
     t.dateTime = p.ngay;
-    meta.append(el('span', 'pill', LOAI[p.loai] || p.loai), t);
+    meta.append(el('span', 'pill', LOAI[p.loai] || p.loai), ...(p.beta ? [el('span', 'pill pill--beta', 'Beta')] : []), t);
     const h = el('h2', 'show__title');
     h.id = p.id + '-t';
     const parts = p.ten.split(' ');
@@ -86,7 +86,7 @@
       a.href = p.link;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.append(el('span', null, p.loai === 'game' ? 'Chơi ngay' : 'Mở ứng dụng'), el('i', null, '→'));
+      a.append(el('span', null, p.loai === 'game' ? (p.beta ? 'Chơi bản beta' : 'Chơi ngay') : 'Mở ứng dụng'), el('i', null, '→'));
       cta.append(a, el('small', null, host(p.link)));
     } else {
       cta.append(el('span', 'btn btn--off', 'Sắp mở'), el('small', null, 'Link chơi online đang được chuẩn bị'));
