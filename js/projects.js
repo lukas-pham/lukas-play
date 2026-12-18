@@ -30,7 +30,7 @@ window.DU_AN = [
     mau: { bg: '#2a1c11', ink: '#f6eee0', accent: '#ff6a1a' },
     khauHieu: 'Tạo phòng. Rủ bạn bè. Văng đuôi qua cua.',
     moTa: 'Game đua rally nhìn từ trên xuống, giờ đua online được. Chọn nhân vật, màu xe và số xe, tạo phòng rồi gửi link: ai mở link cũng vào đua cùng, không cần tài khoản. Không có ai rủ thì chạy một mình, phá kỷ lục của chính mình.',
-    diem: ['Đua online tối đa 6 xe, mời bằng link hoặc mã phòng', '6 chặng, có 1 chặng bí mật', 'Ghi chú đường kiểu rally thật, chơi được trên điện thoại'],
+    diem: ['Đua online tối đa 10 xe, mời bằng link hoặc mã phòng', '6 chặng, có 1 chặng bí mật', 'Ghi chú đường kiểu rally thật, chơi được trên điện thoại'],
   },
   {
     id: 'xa-xi-tret',
