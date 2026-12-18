@@ -7,6 +7,19 @@
    - diem: 3 điểm nổi bật, hiện thành nhãn dán quanh ảnh (nên ngắn, dưới ~60 ký tự) */
 window.DU_AN = [
   {
+    id: 'hairpin-coast',
+    ten: 'Hairpin Coast',
+    loai: 'game',
+    ngay: '2026-12-18',
+    link: 'https://hairpincoast.hailuustudio.com/',
+    anh: 'img/hairpin.jpg',
+    anhDt: 'img/hairpin-m.jpg',
+    mau: { bg: '#1d2230', ink: '#fbf6ea', accent: '#f0612a' },
+    khauHieu: 'Đổ đèo từ hồ mù sương xuống biển.',
+    moTa: 'Game lái xe 3D chạy thẳng trên trình duyệt. Một con đường 4,2 km từ Hồ Sương xuống Bãi Gió, đổ hơn 200 m, qua 3 cua tay áo. Chạy tính giờ, lần sau đua với bóng ma của chính kỷ lục mình.',
+    diem: ['Vách đá, rừng thông, mặt đường ướt soi bóng trời', 'Đua với bóng ma kỷ lục của chính mình', 'Bàn phím, tay cầm hoặc cảm ứng; có bản tiếng Anh'],
+  },
+  {
     id: 'sushi-dao-nho',
     ten: 'Sushi Đảo Nhỏ',
     loai: 'game',

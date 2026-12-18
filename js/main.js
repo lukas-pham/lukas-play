@@ -32,7 +32,7 @@
     const mid = (shown.length - 1) / 2;
     const b = el('button', 'card');
     b.type = 'button';
-    b.style.setProperty('--i', String(i - mid));
+    b.style.setProperty('--i', String((i - mid) * Math.min(1, 1.5 / (mid || 1)))); // nhiều lá thì xoè hẹp lại, không đè lên chữ
     b.style.setProperty('--accent', p.mau.accent);
     b.style.zIndex = String(10 - Math.abs(Math.round(i - mid)));
     b.title = 'Tới ' + p.ten;

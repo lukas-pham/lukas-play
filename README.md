@@ -1,6 +1,6 @@
 # Hailuu Studio
 
-https://hailuustudio.com · Trang giới thiệu các game và ứng dụng web của Hailuu Studio (trước đây là Lukas Play): Sushi Đảo Nhỏ, Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
+https://hailuustudio.com · Trang giới thiệu các game và ứng dụng web của Hailuu Studio (trước đây là Lukas Play): Hairpin Coast, Sushi Đảo Nhỏ, Rally Đường Đất, Phòng Xả Xì Trét, Thị Lực Online.
 
 Site tĩnh (HTML/CSS/JS thuần, không cần build, không có server).
 
