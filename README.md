@@ -45,3 +45,9 @@ Sau khi sửa `js/` hoặc `css/`, đổi số `?v=` ở các thẻ `<script>`/`
 | `img/` | Ảnh chụp các dự án |
 
 © 2026 Hailuu Studio.
+
+## SEO
+
+- `<head>` của `index.html` có `canonical`, Open Graph, và JSON-LD (`Organization` + `ItemList` các dự án). Thêm dự án mới vào `js/projects.js` thì thêm luôn một mục vào `ItemList` (danh sách hiện bằng JS, JSON-LD là chỗ máy tìm kiếm đọc link chắc chắn nhất).
+- `robots.txt`, `sitemap.xml`, `404.html` (có `404.html` thì Cloudflare Pages trả mã 404 cho đường dẫn sai thay vì trả trang chủ).
+- Biểu tượng `img/favicon.svg`, `img/icon-180.png` (iPhone, và là logo trong JSON-LD).
