@@ -1,6 +1,7 @@
 /* Danh sách dự án. Thêm dự án mới: chép một mục, sửa nội dung, đặt ảnh vào img/.
    - loai: 'game' hoặc 'ung-dung'
    - ngay: ngày cập nhật gần nhất (YYYY-MM-DD); trang xếp mới nhất lên đầu
+   - ghim: true để luôn đứng đầu trang, bất kể ngày; bỏ dòng này thì xếp theo ngày như thường
    - beta: true nếu đang thử nghiệm (hiện nhãn "Beta" và nút "Chơi bản beta"); bỏ dòng này khi ra bản chính thức
    - link: địa chỉ chạy online; '' nếu chưa có (nút hiện "Sắp mở")
    - anh: ảnh máy tính 960×600; anhDt: ảnh điện thoại dọc 750×1520
@@ -12,6 +13,7 @@ window.DU_AN = [
     ten: 'Hairpin Coast',
     loai: 'game',
     ngay: '2026-12-18',
+    ghim: true,
     beta: true,
     link: 'https://hairpincoast.hailuustudio.com/',
     anh: 'img/hairpin.jpg',

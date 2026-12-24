@@ -28,7 +28,7 @@ Tôn trọng `prefers-reduced-motion` (tắt chuyển động, dải chữ đứ
 ## Thêm dự án mới
 
 1. Chụp ảnh: máy tính 960×600 (`img/<ten>.jpg`) và điện thoại 375×760 ở tỉ lệ điểm ảnh 2 (`img/<ten>-m.jpg`).
-2. Thêm một mục vào `js/projects.js` (chú thích đầu tệp giải thích từng trường). Trang tự xếp dự án mới nhất lên đầu, tự đánh số, tự thêm vào bộ bài và dải chữ.
+2. Thêm một mục vào `js/projects.js` (chú thích đầu tệp giải thích từng trường). Trang tự xếp dự án mới nhất lên đầu (trừ dự án có `ghim: true`, luôn đứng đầu), tự đánh số, tự thêm vào bộ bài và dải chữ.
 
 Dự án chưa có link online thì để `link: ''`: nút hiện "Sắp mở".
 

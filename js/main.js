@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const LOAI = { game: 'Game', 'ung-dung': 'Ứng dụng' };
-  const list = (window.DU_AN || []).slice().sort((a, b) => (a.ngay < b.ngay ? 1 : -1));
+  const list = (window.DU_AN || []).slice().sort((a, b) => !!b.ghim - !!a.ghim || (a.ngay < b.ngay ? 1 : -1));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
 
@@ -118,7 +118,7 @@
     shows.append(s);
   });
 
-  if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · Cập nhật ' + fmtDate(list[0].ngay);
+  if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · Cập nhật ' + fmtDate(list.map((p) => p.ngay).sort().pop());
 
   /* ---------- Hiện dần khi cuộn tới + chỉ mục chương ---------- */
   const secs = Array.from(document.querySelectorAll('.show'));
