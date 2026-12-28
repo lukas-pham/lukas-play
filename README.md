@@ -21,6 +21,7 @@ Không dùng lưới thẻ. Trang là một chuỗi "sân khấu" cuộn dọc:
 - **Dải chữ chạy** nghiêng màu cam nối sang phần dự án.
 - **Mỗi dự án một khối toàn màn hình**, nền theo màu của dự án, cắt chéo nối khối sau, đổi bên trái/phải xen kẽ: số thứ tự khổng lồ làm nền, tên dự án cỡ lớn, khung trình duyệt nghiêng + điện thoại chồng lên (trượt nhẹ khi cuộn), 3 điểm nổi bật thành nhãn dán.
 - **Đang nấu…**: ô chờ dự án tiếp theo.
+- **Liên hệ** (`#lien-he`): link email và nút chép địa chỉ. Đổi email thì sửa cả `href` và chữ của `#mail` trong `index.html`.
 - Chỉ mục chương (01/03 · tên dự án) hiện ở giữa mép trên (máy tính) hoặc mép dưới (điện thoại).
 
 Tôn trọng `prefers-reduced-motion` (tắt chuyển động, dải chữ đứng yên).
@@ -38,7 +39,7 @@ Sau khi sửa `js/` hoặc `css/`, đổi số `?v=` ở các thẻ `<script>`/`
 
 | Tệp | Vai trò |
 |---|---|
-| `index.html` | Khung trang: thanh trên, đầu trang, dải chữ, chỗ chứa các khối, "Đang nấu", chân trang |
+| `index.html` | Khung trang: thanh trên, đầu trang, dải chữ, chỗ chứa các khối, "Đang nấu", liên hệ, chân trang |
 | `css/style.css` | Toàn bộ giao diện, hiệu ứng hiện dần, responsive |
 | `js/projects.js` | Dữ liệu dự án (`window.DU_AN`) |
 | `js/main.js` | Dựng bộ bài, dải chữ, các khối từ dữ liệu; hiện dần khi cuộn, trượt nhẹ (parallax), chỉ mục chương |

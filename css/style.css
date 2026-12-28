@@ -200,6 +200,20 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
 @keyframes stripes { to { transform: translateX(34px); } }
 .next__text { margin: 0 auto; max-width: 420px; color: rgba(246, 241, 231, 0.7); }
 
+/* ---------- Liên hệ ---------- */
+.contact {
+  position: relative; margin-top: calc(var(--cut) * -1); padding: calc(var(--cut) + 80px) 24px 100px; text-align: center;
+  background: var(--sun); color: var(--night); clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.contact :focus-visible { outline-color: var(--night); }
+.contact__title { margin: 18px 0 20px; font: 900 clamp(38px, 7vw, 104px) / 1.08 var(--display); letter-spacing: -0.035em; text-transform: uppercase; }
+.contact__text { margin: 0 auto 34px; max-width: 460px; }
+.contact__mail { display: block; width: fit-content; max-width: 100%; margin: 0 auto 26px; font: 700 clamp(17px, 3vw, 40px) / 1.3 var(--display); overflow-wrap: anywhere; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+.contact__mail:hover { text-decoration-thickness: 6px; }
+.contact__copy { min-height: 48px; padding: 10px 24px; border: 2px solid var(--night); border-radius: 14px; background: transparent; color: var(--night); font: 700 15px var(--display); cursor: pointer; }
+.contact__copy:hover { background: var(--night); color: var(--sun); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 26px clamp(20px, 5vw, 72px) max(26px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; color: rgba(246, 241, 231, 0.6); }
 .foot a:hover { color: var(--sun); }
 
@@ -237,6 +251,16 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
   .chapter { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 11px; padding: 8px 12px; translate: -50% 20px; }
   .chapter.on { translate: -50% 0; }
   .chapter > i { width: 36px; }
+}
+
+/* điện thoại: thanh trên chỉ đủ chỗ cho hai link, GitHub đã có ở chân trang */
+@media (max-width: 560px) {
+  .logo { font-size: 14px; gap: 7px; }
+  .bar__nav { white-space: nowrap; }
+  .bar__nav a[target] { display: none; }
+}
+@media (max-width: 360px) {
+  .logo { font-size: 12px; gap: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

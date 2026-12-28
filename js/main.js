@@ -120,6 +120,21 @@
 
   if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · Cập nhật ' + fmtDate(list.map((p) => p.ngay).sort().pop());
 
+  /* ---------- Chép địa chỉ email (máy không cài ứng dụng mail thì link mailto không mở được gì) ---------- */
+  const copyBtn = $('mailCopy');
+  if (navigator.clipboard) {
+    const label = copyBtn.textContent;
+    let timer = 0;
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', async () => {
+      let msg = 'Đã chép';
+      try { await navigator.clipboard.writeText($('mail').textContent.trim()); } catch (_) { msg = 'Không chép được'; }
+      copyBtn.textContent = $('mailStatus').textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => { copyBtn.textContent = label; $('mailStatus').textContent = ''; }, 2000);
+    });
+  }
+
   /* ---------- Hiện dần khi cuộn tới + chỉ mục chương ---------- */
   const secs = Array.from(document.querySelectorAll('.show'));
   const chapter = $('chapter');
