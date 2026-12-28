@@ -21,7 +21,7 @@ Không dùng lưới thẻ. Trang là một chuỗi "sân khấu" cuộn dọc:
 - **Dải chữ chạy** nghiêng màu cam nối sang phần dự án.
 - **Mỗi dự án một khối toàn màn hình**, nền theo màu của dự án, cắt chéo nối khối sau, đổi bên trái/phải xen kẽ: số thứ tự khổng lồ làm nền, tên dự án cỡ lớn, khung trình duyệt nghiêng + điện thoại chồng lên (trượt nhẹ khi cuộn), 3 điểm nổi bật thành nhãn dán.
 - **Đang nấu…**: ô chờ dự án tiếp theo.
-- **Liên hệ** (`#lien-he`): link email và nút chép địa chỉ. Đổi email thì sửa cả `href` và chữ của `#mail` trong `index.html`.
+- **Liên hệ** (`#lien-he`): link email và nút chép địa chỉ. Đổi email thì sửa cả `href` và chữ của `#mail` trong `index.html` và `en/index.html`.
 - Chỉ mục chương (01/03 · tên dự án) hiện ở giữa mép trên (máy tính) hoặc mép dưới (điện thoại).
 
 Tôn trọng `prefers-reduced-motion` (tắt chuyển động, dải chữ đứng yên).
@@ -35,11 +35,16 @@ Dự án chưa có link online thì để `link: ''`: nút hiện "Sắp mở".
 
 Sau khi sửa `js/` hoặc `css/`, đổi số `?v=` ở các thẻ `<script>`/`<link>` trong `index.html` (vd `?v=20261212`). Cloudflare cho trình duyệt giữ JS/CSS 4 tiếng, không đổi số thì người đã vào trang vẫn thấy bản cũ.
 
+## Hai ngôn ngữ
+
+Tiếng Việt ở `/` (`index.html`), tiếng Anh ở `/en/` (`en/index.html`), dùng chung `css/`, `js/`, `img/`. Sửa chữ hoặc đổi số `?v=` thì sửa ở cả hai tệp HTML. Chữ của từng dự án: khối `en` trong `js/projects.js` (dự án chưa có bản tiếng Anh thì đặt `chiTiengViet: true`). Chữ do JS dựng (nút, nhãn): bảng `T` đầu `js/main.js`.
+
 ## Cấu trúc
 
 | Tệp | Vai trò |
 |---|---|
 | `index.html` | Khung trang: thanh trên, đầu trang, dải chữ, chỗ chứa các khối, "Đang nấu", liên hệ, chân trang |
+| `en/index.html` | Trang tiếng Anh, cùng khung |
 | `css/style.css` | Toàn bộ giao diện, hiệu ứng hiện dần, responsive |
 | `js/projects.js` | Dữ liệu dự án (`window.DU_AN`) |
 | `js/main.js` | Dựng bộ bài, dải chữ, các khối từ dữ liệu; hiện dần khi cuộn, trượt nhẹ (parallax), chỉ mục chương |

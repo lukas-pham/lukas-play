@@ -1,8 +1,24 @@
 /* Dựng trang từ window.DU_AN: bộ bài ở đầu trang, dải chữ chạy, mỗi dự án một khối toàn màn hình */
 (function () {
   'use strict';
-  const LOAI = { game: 'Game', 'ung-dung': 'Ứng dụng' };
-  const list = (window.DU_AN || []).slice().sort((a, b) => !!b.ghim - !!a.ghim || (a.ngay < b.ngay ? 1 : -1));
+  const EN = document.documentElement.lang === 'en'; // trang /en/ dùng chung tệp này
+  const GOC = EN ? '../' : ''; // ảnh nằm ở gốc trang
+  const T = EN ? {
+    game: 'Game', 'ung-dung': 'App', sapCoLink: 'coming soon', toi: 'Go to ', capNhat: 'Updated ',
+    choiNgay: 'Play now', choiBeta: 'Play the beta', moUngDung: 'Open the app', moLaDung: 'Open and use',
+    chung: ['Free', 'Nothing to install', 'Works on your phone'],
+    sapMo: 'Opening soon', dangChuanBi: 'The online link is on its way', chiTiengViet: ' · in Vietnamese only',
+    anh: (ten, may) => ten + ' on a ' + may, mayTinh: 'computer', dienThoai: 'phone', diem: 'Highlights',
+    daChep: 'Copied', khongChep: 'Could not copy',
+  } : {
+    game: 'Game', 'ung-dung': 'Ứng dụng', sapCoLink: 'sắp có link', toi: 'Tới ', capNhat: 'Cập nhật ',
+    choiNgay: 'Chơi ngay', choiBeta: 'Chơi bản beta', moUngDung: 'Mở ứng dụng', moLaDung: 'Mở là dùng',
+    chung: ['Miễn phí', 'Không cần cài', 'Chạy trên điện thoại'],
+    sapMo: 'Sắp mở', dangChuanBi: 'Link chơi online đang được chuẩn bị', chiTiengViet: '',
+    anh: (ten, may) => 'Ảnh chụp ' + ten + ' trên ' + may, mayTinh: 'máy tính', dienThoai: 'điện thoại', diem: 'Điểm nổi bật',
+    daChep: 'Đã chép', khongChep: 'Không chép được',
+  };
+  const list = (window.DU_AN || []).map((p) => (EN ? { ...p, ...p.en } : p)).sort((a, b) => !!b.ghim - !!a.ghim || (a.ngay < b.ngay ? 1 : -1));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
 
@@ -13,12 +29,14 @@
     return e;
   }
   const pad = (n) => String(n).padStart(2, '0');
-  const fmtDate = (s) => s.split('-').reverse().join('/');
-  const host = (u) => { try { return new URL(u).host; } catch (_) { return 'sắp có link'; } };
+  const fmtDate = (s) => (EN
+    ? new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    : s.split('-').reverse().join('/'));
+  const host = (u) => { try { return new URL(u).host; } catch (_) { return T.sapCoLink; } };
   /* Ảnh: dùng bản WebP (tools/anh.py tạo từ JPG), có bản nửa cỡ cho màn nhỏ */
   function pic(img, src, sizes) {
     const [path, q] = src.split('?'), v = q ? '?' + q : '';
-    const base = path.replace(/\.jpg$/, ''), half = /-m$/.test(base) ? 375 : 480;
+    const base = GOC + path.replace(/\.jpg$/, ''), half = /-m$/.test(base) ? 375 : 480;
     img.src = base + '.webp' + v;
     img.srcset = base + '-' + half + '.webp' + v + ' ' + half + 'w, ' + base + '.webp' + v + ' ' + half * 2 + 'w';
     img.sizes = sizes;
@@ -35,7 +53,7 @@
     b.style.setProperty('--i', String((i - mid) * Math.min(1, 1.5 / (mid || 1)))); // nhiều lá thì xoè hẹp lại, không đè lên chữ
     b.style.setProperty('--accent', p.mau.accent);
     b.style.zIndex = String(10 - Math.abs(Math.round(i - mid)));
-    b.title = 'Tới ' + p.ten;
+    b.title = T.toi + p.ten;
     const img = el('img');
     pic(img, p.anhDt || p.anh, '230px');
     img.alt = '';
@@ -49,8 +67,8 @@
 
   /* ---------- Dải chữ chạy ---------- */
   const words = [];
-  list.forEach((p) => words.push(p.ten, p.loai === 'game' ? 'Chơi ngay' : 'Mở là dùng'));
-  words.push('Miễn phí', 'Không cần cài', 'Chạy trên điện thoại');
+  list.forEach((p) => words.push(p.ten, p.loai === 'game' ? T.choiNgay : T.moLaDung));
+  words.push(...T.chung);
   const run = $('ticker');
   for (let k = 0; k < 2; k++) // hai lượt nối nhau để chạy vòng liền mạch
     words.forEach((w) => { run.append(el('span', null, w), el('i', null, '✦')); });
@@ -72,9 +90,9 @@
     // chữ
     const copy = el('div', 'show__copy');
     const meta = el('p', 'show__meta');
-    const t = el('time', null, 'Cập nhật ' + fmtDate(p.ngay));
+    const t = el('time', null, T.capNhat + fmtDate(p.ngay));
     t.dateTime = p.ngay;
-    meta.append(el('span', 'pill', LOAI[p.loai] || p.loai), ...(p.beta ? [el('span', 'pill pill--beta', 'Beta')] : []), t);
+    meta.append(el('span', 'pill', T[p.loai] || p.loai), ...(p.beta ? [el('span', 'pill pill--beta', 'Beta')] : []), t);
     const h = el('h2', 'show__title');
     h.id = p.id + '-t';
     const parts = p.ten.split(' ');
@@ -86,10 +104,10 @@
       a.href = p.link;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.append(el('span', null, p.loai === 'game' ? (p.beta ? 'Chơi bản beta' : 'Chơi ngay') : 'Mở ứng dụng'), el('i', null, '→'));
-      cta.append(a, el('small', null, host(p.link)));
+      a.append(el('span', null, p.loai === 'game' ? (p.beta ? T.choiBeta : T.choiNgay) : T.moUngDung), el('i', null, '→'));
+      cta.append(a, el('small', null, host(p.link) + (p.chiTiengViet ? T.chiTiengViet : '')));
     } else {
-      cta.append(el('span', 'btn btn--off', 'Sắp mở'), el('small', null, 'Link chơi online đang được chuẩn bị'));
+      cta.append(el('span', 'btn btn--off', T.sapMo), el('small', null, T.dangChuanBi));
     }
     copy.append(meta, h, el('p', 'show__slogan', p.khauHieu), el('p', 'show__desc', p.moTa), cta);
 
@@ -99,18 +117,18 @@
     const bar = el('div', 'frame__bar');
     bar.append(el('i'), el('i'), el('i'), el('span', null, host(p.link)));
     const wimg = el('img');
-    pic(wimg, p.anh, '(max-width: 760px) 92vw, 46vw'); wimg.alt = 'Ảnh chụp ' + p.ten + ' trên máy tính'; wimg.loading = 'lazy'; wimg.width = 960; wimg.height = 600;
+    pic(wimg, p.anh, '(max-width: 760px) 92vw, 46vw'); wimg.alt = T.anh(p.ten, T.mayTinh); wimg.loading = 'lazy'; wimg.width = 960; wimg.height = 600;
     web.append(bar, wimg);
     stage.append(web);
     if (p.anhDt) {
       const ph = el('figure', 'frame frame--phone');
       const pimg = el('img');
-      pic(pimg, p.anhDt, '(max-width: 760px) 32vw, 14vw'); pimg.alt = 'Ảnh chụp ' + p.ten + ' trên điện thoại'; pimg.loading = 'lazy'; pimg.width = 750; pimg.height = 1520;
+      pic(pimg, p.anhDt, '(max-width: 760px) 32vw, 14vw'); pimg.alt = T.anh(p.ten, T.dienThoai); pimg.loading = 'lazy'; pimg.width = 750; pimg.height = 1520;
       ph.append(pimg);
       stage.append(ph);
     }
     const ul = el('ul', 'stickers');
-    ul.setAttribute('aria-label', 'Điểm nổi bật');
+    ul.setAttribute('aria-label', T.diem);
     (p.diem || []).slice(0, 3).forEach((d, k) => ul.append(el('li', 'st st--' + (k + 1), d)));
     stage.append(ul);
 
@@ -118,7 +136,7 @@
     shows.append(s);
   });
 
-  if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · Cập nhật ' + fmtDate(list.map((p) => p.ngay).sort().pop());
+  if (list.length) $('updated').textContent = '© 2026 Hailuu Studio · ' + T.capNhat + fmtDate(list.map((p) => p.ngay).sort().pop());
 
   /* ---------- Chép địa chỉ email (máy không cài ứng dụng mail thì link mailto không mở được gì) ---------- */
   const copyBtn = $('mailCopy');
@@ -127,8 +145,8 @@
     let timer = 0;
     copyBtn.hidden = false;
     copyBtn.addEventListener('click', async () => {
-      let msg = 'Đã chép';
-      try { await navigator.clipboard.writeText($('mail').textContent.trim()); } catch (_) { msg = 'Không chép được'; }
+      let msg = T.daChep;
+      try { await navigator.clipboard.writeText($('mail').textContent.trim()); } catch (_) { msg = T.khongChep; }
       copyBtn.textContent = $('mailStatus').textContent = msg;
       clearTimeout(timer);
       timer = setTimeout(() => { copyBtn.textContent = label; $('mailStatus').textContent = ''; }, 2000);

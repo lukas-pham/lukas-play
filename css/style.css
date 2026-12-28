@@ -189,6 +189,7 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
   background: var(--night); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
 }
 .next__title { margin: 18px 0 30px; font: 900 clamp(56px, 12vw, 190px) / 1.04 var(--display); letter-spacing: -0.04em; text-transform: uppercase; color: var(--paper); }
+:lang(en) > body .next__title { font-size: clamp(32px, 10.5vw, 170px); } /* "cooking" dài hơn "nấu" */
 .dots i { font-style: normal; color: var(--hot); animation: blink 1.4s infinite both; }
 .dots i:nth-child(2) { animation-delay: 0.2s; }
 .dots i:nth-child(3) { animation-delay: 0.4s; }
@@ -253,11 +254,14 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
   .chapter > i { width: 36px; }
 }
 
-/* điện thoại: thanh trên chỉ đủ chỗ cho hai link, GitHub đã có ở chân trang */
+/* điện thoại: thanh trên hẹp, bỏ GitHub (đã có ở chân trang) rồi tới Dự án (đầu trang đã có nút cuộn) */
 @media (max-width: 560px) {
   .logo { font-size: 14px; gap: 7px; }
   .bar__nav { white-space: nowrap; }
   .bar__nav a[target] { display: none; }
+}
+@media (max-width: 430px) {
+  .bar__nav a[href='#ds'] { display: none; }
 }
 @media (max-width: 360px) {
   .logo { font-size: 12px; gap: 5px; }
