@@ -6,6 +6,7 @@
    - link: địa chỉ chạy online; '' nếu chưa có (nút hiện "Sắp mở")
    - anh: ảnh máy tính 960×600; anhDt: ảnh điện thoại dọc 750×1520
    - mau: nền (bg), chữ (ink), màu nhấn (accent) của cả khối, lấy theo màu của dự án
+     trenAccent (tuỳ chọn): màu chữ trên nền nhấn, dùng khi màu nhấn sáng; mặc định là trắng
    - diem: 3 điểm nổi bật, hiện thành nhãn dán quanh ảnh (nên ngắn, dưới ~60 ký tự)
    - en: phần chữ cho trang tiếng Anh (/en/), ghi đè các trường cùng tên; chiTiengViet: true nếu dự án
      chưa có bản tiếng Anh (trang /en/ ghi chú cạnh nút mở) */
@@ -30,6 +31,27 @@ window.DU_AN = [
       khauHieu: 'From a misty lake down to the sea.',
       moTa: 'A 3D driving game that runs right in your browser. One 4.2 km road from Misty Lake down to the beach, dropping more than 200 m through three hairpins. Race the clock, then race the ghost of your own best run. It is in beta: the first stage is fully playable and more is on the way.',
       diem: ['Cliffs, pine forest and wet roads that mirror the sky', 'Race the ghost of your own best run', 'Keyboard, gamepad or touch'],
+    },
+  },
+  {
+    id: 'ember-cape',
+    ten: 'Ember Cape',
+    loai: 'game',
+    ngay: '2026-12-28',
+    beta: true,
+    link: 'https://embercape.hailuustudio.com/',
+    anh: 'img/ember.jpg',
+    anhDt: 'img/ember-m.jpg',
+    mau: { bg: '#12262e', ink: '#eaf3f1', accent: '#ffb454', trenAccent: '#12262e' },
+    khauHieu: 'Máy móc lên bờ. Bạn giữ ngọn đèn.',
+    moTa: 'Game bắn súng phòng thủ 3D. Bạn ngồi tháp pháo trên đỉnh hải đăng giữa vịnh đá vôi, xoay đủ 360 độ và chặn từng đợt máy móc tràn lên từ biển, cả ban đêm lẫn trong bão. Bắn đèn trời để lấy tiếp tế, qua mỗi đợt chọn một nâng cấp. Game đang ở bản beta.',
+    diem: ['8 đợt, trùm cuối Vương Miện, rồi gác đêm vô tận', '7 loại máy: cua, diều sắt, cá voi bay…', 'Chơi bằng chuột hoặc cảm ứng; có bản tiếng Anh'],
+    en: {
+      ten: 'Ember Cape',
+      link: 'https://embercape.hailuustudio.com/en/',
+      khauHieu: 'Machines on the beach. You hold the light.',
+      moTa: 'A 3D turret shooter. You man the gun on top of a lighthouse in a bay of limestone towers, turning a full 360 degrees to stop wave after wave of machines from the sea, at night and in storms too. Shoot sky lanterns for supplies and pick an upgrade after every wave. It is in beta.',
+      diem: ['8 waves, a final boss, then an endless watch', '7 kinds of machines: crabs, iron kites, a flying whale…', 'Play with a mouse or touch'],
     },
   },
   {

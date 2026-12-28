@@ -81,6 +81,7 @@
     s.style.setProperty('--bg', p.mau.bg);
     s.style.setProperty('--ink', p.mau.ink);
     s.style.setProperty('--accent', p.mau.accent);
+    if (p.mau.trenAccent) s.style.setProperty('--on-accent', p.mau.trenAccent);
     s.setAttribute('aria-labelledby', p.id + '-t');
     s.dataset.idx = String(i);
 
