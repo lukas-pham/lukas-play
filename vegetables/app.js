@@ -1,9 +1,9 @@
-/* Pinkcrate: khay rau củ. Mỗi trái trong khay là một món thật trong kho; bấm vào là nó bay sang thùng. */
+/* Fieldcrate: khay rau củ. Mỗi trái trong khay là một món thật trong kho; bấm vào là nó bay sang thùng. */
 (() => {
   const { html, render, useState, useEffect, useLayoutEffect, useRef } = window.htmPreact;
   const NHOM = [['trai', 'Trái'], ['cu', 'Củ & lá'], ['dat', 'Đặt vườn']];
   const ch = taoCuaHang({
-    key: 'sap-hong-1', open: 360, close: 780, closed: [1], cutoff: 960, race: [420, 540], items: window.HANG,
+    key: 'fieldcrate-1', open: 360, close: 780, closed: [1], cutoff: 960, race: [420, 540], items: window.HANG,
     chu: {
       thieuGio: 'Chọn giờ ghé lấy.',
       notice: (it) => it.ten + ' phải đặt vườn trước 2 ngày.',
@@ -137,7 +137,7 @@
   /* ---- khay ---- */
   function Khay({ it, s, hep, lay, layMon, traMon }) {
     const d = ngay(s.day), k = khay(it, hep), n = s.basket[it.id] || 0, ban = it.days.includes(d.dow), som = it.notice && d.ahead < it.notice;
-    const st = { '--w': k.w.toFixed(1), '--h': k.h.toFixed(1) }, o = (p, lop, them) => { const c = cao(it, p.i); return html`<${Mon} key=${p.i} it=${it} i=${p.i} lop=${lop} ...${them}
+    const st = { '--w': k.w.toFixed(1), '--h': k.h.toFixed(1), '--mau': it.mau }, o = (p, lop, them) => { const c = cao(it, p.i); return html`<${Mon} key=${p.i} it=${it} i=${p.i} lop=${lop} ...${them}
       style=${{ left: p.x * 100 + '%', top: p.y * 100 + '%', width: `calc(var(--k) * ${c.w.toFixed(2)})`, height: `calc(var(--k) * ${c.h.toFixed(2)})`, '--tre': p.i * 20 + 'ms' }} />`; };
     const chuThich = html`${it.about} ${it.size}, trồng ở ${it.vung}. ${it.keeps}.`;
     const nhan = (c) => html`<div class="nhan"><h2>${it.ten}</h2><span class="gia">${so(it.gia)}</span>${c}</div>`;
@@ -170,7 +170,7 @@
   }
 
   function App() {
-    const s = ch.useCuaHang(), [rong, setRong] = useState(innerWidth), [mo, setMo] = useState(false), hep = rong < 900;
+    const s = ch.useCuaHang(), [rong, setRong] = useState(innerWidth), [mo, setMo] = useState(false), hep = rong < 1000;
     const toi = useRef([]), ve = useRef(null), ben = useRef(), giu = useRef({});
     useEffect(() => { const f = () => setRong(innerWidth); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
     /* nhớ đúng trái nào trong khay đã được lấy, để trả về đúng chỗ */
@@ -208,14 +208,14 @@
     const nghi = (i) => !i.days.includes(d.dow), DS = hep ? NHOM.flatMap(([g]) => window.HANG.filter((i) => i.group === g).sort((a, b) => nghi(a) - nghi(b))) : [...window.HANG].sort((a, b) => nghi(a) - nghi(b));
     return html`<div class="sap-hang">
       <div class="ban" inert=${hep && mo}>
-        <header><h1>Pinkcrate</h1>
+        <header><h1>Fieldcrate</h1>
           <fieldset class="ngay"><legend class="an">Ngày lấy hàng</legend>${ch.cacNgay().map((x) => html`<label key=${x.key}><input type="radio" name="ngay" checked=${x.key === s.day} onChange=${() => act.day(x.key)} /><span><b>${x.ten}</b> ${x.so}</span></label>`)}</fieldset>
           <p>Thứ Ba đến Chủ nhật, 6:00 đến 13:00<br /><b>${m.mo ? 'Đang mở, tới ' + m.luc : 'Đang nghỉ, mở lại ' + m.luc}</b></p></header>
         ${s.stock === 'failed' && html`<p class="hong" role="alert">Chưa đếm được khay nên đang vẽ đầy hết. <button onClick=${act.loadStock}>Đếm lại</button></p>`}
         ${hep && html`<nav class="nhom" aria-label="Nhóm hàng">${NHOM.map(([g, t]) => html`<button key=${g} onClick=${() => document.getElementById('khay-' + DS.find((i) => i.group === g).id).scrollIntoView({ behavior: GIAM.matches ? 'auto' : 'smooth' })}>${t}</button>`)}</nav>`}
         <p class="bep">Rau chỉ rửa sơ cho sạch đất, bạn nhớ rửa lại trước khi nấu.</p>
         <main class="cac-khay" aria-busy=${s.stock === 'loading'}>${DS.map((it) => html`<${Khay} key=${it.id} it=${it} s=${s} hep=${hep} lay=${giu.current[it.id]} layMon=${layMon} traMon=${traMon} />`)}</main>
-        <footer>Pinkcrate là cửa hàng hư cấu, trang mẫu của <a href="/">Hailuu Studio</a>. Ảnh: <a href="https://github.com/fruits-360/fruits-360-original-size" rel="noopener">Fruits-360</a>, Mihai Oltean, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" rel="noopener">CC BY-SA 4.0</a>, đã tách nền và chỉnh sáng.</footer>
+        <footer>Fieldcrate là cửa hàng hư cấu, trang mẫu của <a href="/">Hailuu Studio</a>. Ảnh: <a href="https://github.com/fruits-360/fruits-360-original-size" rel="noopener">Fruits-360</a>, Mihai Oltean, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" rel="noopener">CC BY-SA 4.0</a>, đã tách nền và chỉnh sáng.</footer>
       </div>
       <aside ref=${ben} class=${'ben' + (mo ? ' mo' : '')} aria-label="Thùng của bạn">
         <button class=${'liec' + (T.n || mo ? '' : ' rong')} onClick=${() => setMo(!mo)} aria-expanded=${mo} disabled=${!T.n && !mo}>

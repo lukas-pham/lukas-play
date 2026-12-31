@@ -1,0 +1,3 @@
+# Trang mẫu quần áo cũ đã đổi thành trang đồ ăn
+/clothing /food/ 301
+/clothing/* /food/ 301
