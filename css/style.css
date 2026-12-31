@@ -303,3 +303,6 @@ a.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accen
   .ticker__run { flex-wrap: wrap; width: auto; justify-content: center; }
 }
 .pill--beta { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Tên có nhiều dấu chồng nhau: giãn dòng để dấu không chạm chữ dòng trên */
+#vien-da-dau-tien-t { line-height: 1.12; }
