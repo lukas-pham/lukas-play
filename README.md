@@ -21,6 +21,7 @@ Không dùng lưới thẻ. Trang là một chuỗi "sân khấu" cuộn dọc:
 - **Dải chữ chạy** nghiêng màu cam nối sang phần dự án.
 - **Mỗi dự án một khối toàn màn hình**, nền theo màu của dự án, cắt chéo nối khối sau, đổi bên trái/phải xen kẽ: số thứ tự khổng lồ làm nền, tên dự án cỡ lớn, khung trình duyệt nghiêng + điện thoại chồng lên (trượt nhẹ khi cuộn), 3 điểm nổi bật thành nhãn dán.
 - **Đang nấu…**: ô chờ dự án tiếp theo.
+- **Template** (`#template`): hai trang bán hàng mẫu, không nằm trong danh sách dự án. Ảnh `img/afterhue*`, `img/pinkcrate*`.
 - **Liên hệ** (`#lien-he`): link email và nút chép địa chỉ. Đổi email thì sửa cả `href` và chữ của `#mail` trong `index.html` và `en/index.html`.
 - Chỉ mục chương (01/03 · tên dự án) hiện ở giữa mép trên (máy tính) hoặc mép dưới (điện thoại).
 
@@ -61,3 +62,20 @@ Tiếng Việt ở `/` (`index.html`), tiếng Anh ở `/en/` (`en/index.html`),
 ## Ảnh
 
 Trang dùng ảnh WebP tạo từ các ảnh JPG trong `img/`: `ten.webp` (đúng cỡ) và `ten-480.webp` / `ten-m-375.webp` (nửa cỡ, cho màn nhỏ). Thêm hoặc thay ảnh JPG thì chạy `python3 tools/anh.py` (cần Pillow). Giữ lại ảnh JPG: `og:image` dùng `img/rally.jpg`.
+
+## Hai trang bán hàng mẫu
+
+`/clothing/` (Afterhue, quần áo) và `/vegetables/` (Pinkcrate, rau củ). Cửa hàng hư cấu, không gửi đơn đi đâu: giỏ và đơn chỉ nằm trong `localStorage` của người xem. Trang chủ giới thiệu hai trang này ở mục **Template** (`#template`, viết thẳng trong `index.html` và `en/index.html`); cố ý không đưa vào `js/projects.js`.
+
+| Tệp | Vai trò |
+|---|---|
+| `lib/cua-hang.js` | Lõi chung: ngày nhận, tồn kho giả lập, khung giờ, gỡ món bị vướng, đặt / sửa / huỷ |
+| `lib/preact-htm.js` | Preact + htm 3.1.1 (bản standalone, giấy phép MIT và Apache 2.0) |
+| `<trang>/hang.js` | Danh sách hàng, giá, ngày bán, giờ có hàng. Sửa hàng ở đây |
+| `<trang>/app.js`, `style.css` | Giao diện từng trang |
+
+Sửa JS/CSS thì đổi số `?v=` trong `<trang>/index.html`. Tham số thử: `?fresh`, `?now=2026-12-29T10:00`, `?fail=stock`, `?fail=send`.
+
+Ảnh:
+- Quần áo: [clothing-dataset](https://github.com/alexeygrigorev/clothing-dataset), CC0.
+- Rau củ: [Fruits-360](https://github.com/fruits-360/fruits-360-original-size), Mihai Oltean, CC BY-SA 4.0. Ảnh trong `vegetables/img/` đã tách nền và chỉnh sáng, vẫn theo CC BY-SA 4.0; **phải giữ dòng ghi nguồn ở chân trang**.
