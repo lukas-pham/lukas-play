@@ -39,7 +39,7 @@ window.DU_AN = [
     loai: 'game',
     ngay: '2026-12-31',
     beta: true,
-    link: 'https://viendadautien.hailuustudio.com/',
+    link: 'https://firststone.hailuustudio.com/',
     anh: 'img/vien-da.jpg',
     anhDt: 'img/vien-da-m.jpg',
     mau: { bg: '#efd6a2', ink: '#14302f', accent: '#b8431f' },
@@ -48,7 +48,7 @@ window.DU_AN = [
     diem: ['Một ván khoảng nửa phút, chơi lại ngay', 'Chạm nhanh gõ nhẹ, giữ lâu gõ mạnh', 'Chơi bằng chuột, cảm ứng hoặc phím; có bản tiếng Anh'],
     en: {
       ten: 'First Stone',
-      link: 'https://viendadautien.hailuustudio.com/en/',
+      link: 'https://firststone.hailuustudio.com/en/',
       khauHieu: 'Knock it level. Build until it falls.',
       moTa: 'A 3D tower game. You have 10 seconds to knock the foundation stone until the bubble sits in the middle. Then the tower builds itself on whatever tilt you left behind. The smaller the tilt, the higher it goes: past skyscrapers, past Everest, maybe all the way to space. It is in beta.',
       diem: ['One round takes about half a minute', 'Tap for a light knock, hold for a heavy one', 'Play with a mouse, touch or keyboard'],
